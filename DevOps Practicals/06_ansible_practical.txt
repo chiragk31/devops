@@ -1,0 +1,177 @@
+==============================================================================
+Name: Shubham Prajapati
+Division: B
+Roll No: 47
+Subject: DevOps Lab - Assignment 4 (Ansible Configuration & Management)
+==============================================================================
+
+Ansible Practical Guide
+==============================================================================
+Ansible is an open-source IT automation tool used to manage server configuration, deploy software applications, provision infrastructure, and orchestrate complex workflows.
+
+11. Ansible Installation and Configuration
+------------------------------------------------------------------------------
+
+Step 1: Install WSL (Ubuntu 20.04 LTS)
+--------------------------------------
+Ansible requires a Linux environment to run. To install WSL (Windows Subsystem for Linux) and set up Ubuntu:
+* Command (PowerShell / Command Prompt):
+  wsl --install -d Ubuntu-20.04
+* Verification:
+  wsl -l -v
+* User Account Setup:
+  - Username: shubham
+  - Password: shub30704
+
+Step 2: Update Packages & Install Ansible
+-----------------------------------------
+After setting up Ubuntu on WSL, update package repositories and install Ansible:
+* Command (Ubuntu Terminal):
+  sudo apt update && sudo apt upgrade -y
+  sudo apt install ansible -y
+* Verification:
+  ansible --version
+
+Step 3: Setup Local Inventory Configuration
+-------------------------------------------
+Ansible uses an inventory file to know which servers it should manage.
+* Create Ansible Directory:
+  sudo mkdir -p /etc/ansible
+* Open hosts file:
+  sudo vi /etc/ansible/hosts
+* Enter inventory configuration (Press "i" for Insert mode, paste configuration, then press "Esc" and type ":wq"):
+  [local]
+  localhost ansible_connection=local
+* Test Local Host Connection:
+  ansible local -m ping
+
+
+12. Ad-hoc Ansible Commands
+------------------------------------------------------------------------------
+Ansible ad-hoc commands are quick, one-line terminal commands used to perform a single task on one or multiple target machines. 
+
+Ad-hoc Command Syntax:
+  ansible <host-pattern> -m <module-name> -a "<module-arguments>"
+
+Example: Check Current User
+* Command:
+  ansible local -m shell -a "whoami"
+* Description: Runs the "whoami" command inside a shell module to print the current active username on the target hosts.
+
+
+13. Practical Tasks Using Ansible Modules
+------------------------------------------------------------------------------
+
+Task 1: Create hello.txt File (Shell Module)
+* Command:
+  ansible local -m shell -a "echo 'Hello' > /tmp/hello.txt"
+* Description: Uses the shell module to create a file named "hello.txt" inside the /tmp directory with the content "Hello".
+
+Task 2: List tmp Directory (Shell Module)
+* Command:
+  ansible local -m shell -a "ls -l /tmp"
+* Description: Runs a directory listing command to show files present in /tmp.
+
+Task 3: Filter hello File (Shell Module)
+* Command:
+  ansible local -m shell -a "ls -l /tmp | grep hello"
+* Description: Uses the shell module to filter the directory listing for the newly created "hello.txt" file.
+
+Task 4: Check System Uptime (Command Module)
+* Command:
+  ansible local -m command -a "uptime"
+* Description: Queries the system uptime on target machines using the built-in command module.
+
+Task 5: Check OS Version (Command Module)
+* Command:
+  ansible local -m command -a "cat /etc/os-release"
+* Description: Reads and prints the OS release details of the target system.
+
+Task 6: Create File Using File Module (File Module)
+* Command:
+  ansible local -m file -a "path=/tmp/manga.txt state=touch"
+* Description: Leverages the dedicated "file" module to touch (create) a file at "/tmp/manga.txt" if it doesn't already exist.
+
+Task 7: Write Content into File (Shell Module)
+* Command:
+  ansible local -m shell -a "echo 'This is a page from Manga' > /tmp/manga.txt"
+* Description: Overwrites the file "/tmp/manga.txt" with manga content using echo inside a shell module.
+
+Task 8: Append More Content (Shell Module)
+* Command:
+  ansible local -m shell -a "echo 'This is an action page from Manga' >> /tmp/manga.txt"
+* Description: Appends additional content to the existing "/tmp/manga.txt" file.
+
+Task 9: Read File Content (Command Module)
+* Command:
+  ansible local -m command -a "cat /tmp/manga.txt"
+* Description: Reads the accumulated content of "/tmp/manga.txt" using cat.
+
+Task 10: Delete File (File Module)
+* Command:
+  ansible local -m file -a "path=/tmp/manga.txt state=absent"
+* Description: Deletes "/tmp/manga.txt" by setting the state parameter to "absent".
+
+Task 11: Create Directory (File Module)
+* Command:
+  ansible local -m file -a "path=/tmp/mydir state=directory mode=0755"
+* Description: Creates a directory at "/tmp/mydir" with read, write, and execute permissions (0755).
+
+Task 12: Verify Directory (Local Bash Terminal)
+* Command:
+  ls -la /tmp | grep mydir
+* Description: Executes locally to check that "mydir" exists and has the correct permissions and ownership.
+
+
+14. Using Ansible Playbooks
+------------------------------------------------------------------------------
+Playbooks are YAML configuration files used for multi-step server setup and configuration management.
+
+Step 1: Create a Playbook File
+Create a new file named "setup-webserver.yml" using a text editor.
+
+File: setup-webserver.yml
+  ---
+  - name: Configure Webservers
+    hosts: webservers
+    become: yes # Run tasks with sudo privileges
+    
+    tasks:
+      - name: Ensure Apache is installed
+        apt:
+          name: apache2
+          state: present
+          update_cache: yes
+          
+      - name: Copy a custom index.html
+        copy:
+          src: ./index.html
+          dest: /var/www/html/index.html
+          owner: www-data
+          group: www-data
+          mode: '0644'
+          
+      - name: Ensure Apache is running and enabled on boot
+        service:
+          name: apache2
+          state: started
+          enabled: yes
+
+Step 2: Understand the Playbook Structure
+* "name": A description of the play or the task.
+* "hosts": Target server group from your inventory file.
+* "become: yes": Escalates privileges to root (sudo) for package installation.
+* "tasks": Sequential list of tasks:
+  - Task 1 (apt): Installs the apache2 web server.
+  - Task 2 (copy): Copies a custom index.html to the webroot.
+  - Task 3 (service): Starts apache2 and enables it to run on boot.
+
+Step 3: Create the index.html File
+Before running the playbook, create a simple HTML file.
+File: index.html
+  <h1>Welcome to my Automated Web Server!</h1>
+
+Step 4: Execute the Playbook
+* Command:
+  ansible-playbook -i hosts.ini setup-webserver.yml
+* Description: Connects to target hosts in your inventory and runs the setup tasks.

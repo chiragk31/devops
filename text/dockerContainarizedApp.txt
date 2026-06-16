@@ -1,0 +1,75 @@
+
+Q2 Develop a simple containerized application(HTML, CSS) using Docker
+
+
+Step 1: Create Project Folder
+Open Command Prompt and create a new project folder.
+mkdir DockerWebApp
+cd DockerWebApp
+
+
+Step 2: Create HTML File
+Create an HTML file using Notepad.
+notepad index.html
+
+
+Step 3: Create Dockerfile
+Create a Dockerfile using:
+notepad Dockerfile
+If prompted, click Yes.
+
+
+Add the following content:
+
+FROM nginx:latest
+COPY index.html /usr/share/nginx/html/index.html
+
+Save the file as Dockerfile without extension
+
+
+Step 4: Verify Files
+Check whether both files exist.
+dir
+You should see:
+index.html
+Dockerfile
+
+
+
+Step 5: Build Docker Image
+Build the Docker image using:
+docker build -t mywebsite .
+
+
+Step 6: Run Docker Container
+Run the container using:
+docker run -d -p 9090:80 mywebsite
+
+
+
+
+
+---if python then dockerFile
+
+
+FROM python:3.10
+WORKDIR /app
+COPY app.py .
+CMD ["python", "app.py"]
+
+
+
+
+Step 5: Build Docker Image
+Build the Docker image using:
+docker build -t pythonapp .
+
+
+Step 6: Run Docker Container
+Run the container using:
+docker run pythonapp
+
+
+
+
+

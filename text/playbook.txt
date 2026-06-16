@@ -1,0 +1,59 @@
+ansible-project/
+├── hosts.ini
+├── setup-webserver.yml
+└── index.html
+
+
+
+14. Using Ansible Playbooks
+------------------------------------------------------------------------------
+Playbooks are YAML configuration files used for multi-step server setup and configuration management.
+
+Step 1: Create a Playbook File
+Create a new file named "setup-webserver.yml" using a text editor.
+
+File: setup-webserver.yml
+  ---
+  - name: Configure Webservers
+    hosts: webservers
+    become: yes # Run tasks with sudo privileges
+    
+    tasks:
+      - name: Ensure Apache is installed
+        apt:
+          name: apache2
+          state: present
+          update_cache: yes
+          
+      - name: Copy a custom index.html
+        copy:
+          src: ./index.html
+          dest: /var/www/html/index.html
+          owner: www-data
+          group: www-data
+          mode: '0644'
+          
+      - name: Ensure Apache is running and enabled on boot
+        service:
+          name: apache2
+          state: started
+          enabled: yes
+
+Step 2: Understand the Playbook Structure
+* "name": A description of the play or the task.
+* "hosts": Target server group from your inventory file.
+* "become: yes": Escalates privileges to root (sudo) for package installation.
+* "tasks": Sequential list of tasks:
+  - Task 1 (apt): Installs the apache2 web server.
+  - Task 2 (copy): Copies a custom index.html to the webroot.
+  - Task 3 (service): Starts apache2 and enables it to run on boot.
+
+Step 3: Create the index.html File
+Before running the playbook, create a simple HTML file.
+File: index.html
+  <h1>Welcome to my Automated Web Server!</h1>
+
+Step 4: Execute the Playbook
+* Command:
+  ansible-playbook -i hosts.ini setup-webserver.yml
+* Description: Connects to target hosts in your inventory and runs the setup tasks.

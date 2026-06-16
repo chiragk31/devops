@@ -1,0 +1,42 @@
+Jenkins Practical Guide
+
+8. Demonstrate Continuous Integration and Development using Jenkins
+------------------------------------------------------------------------------
+Jenkins is a popular open-source automation server used to set up Continuous Integration and Continuous Deployment (CI/CD) pipelines.
+
+Step 1: Install Jenkins
+* Java Requirement: Jenkins requires Java to run. Ensure Java Development Kit (JDK) 11 or 17 is installed on your machine.
+* Download: Go to the official Jenkins website (jenkins.io) and download the appropriate installer for your Operating System (e.g., Windows installer, or use package managers for Linux).
+* Run Setup: Run the installer and follow the on-screen instructions. By default, Jenkins runs on port 8080.
+* Unlock Jenkins: After installation, open http://localhost:8080 in your browser. It will ask for an Administrator password. The path to the file containing this password will be shown on the screen (e.g., C:\ProgramData\Jenkins\.jenkins\secrets\initialAdminPassword). Open the file, copy the password, and paste it in the browser to unlock Jenkins.
+* Install Plugins: Click "Install suggested plugins" to install the basic necessary tools (like Git, Pipeline, Workspace Cleanup, etc.).
+* Create Admin User: Fill out the final form to create your Administrator account and finish the setup.
+
+Step 2: Create a Jenkins Job
+* On the main Jenkins dashboard, click on "New Item" in the left-hand menu.
+* Enter a descriptive name for your job (e.g., "My-Automated-Build").
+* Select "Freestyle project" from the list of options and click "OK" at the bottom.
+
+Step 3: Connect to a Git Repository
+* You will be taken to the job configuration page. Scroll down to the "Source Code Management" section.
+* Select the "Git" option.
+* Repository URL: Enter the clone URL of your GitHub or GitLab repository (e.g., https://github.com/username/my-project.git).
+* Credentials: If the repository is private, click "Add" under Credentials to input your Git username and personal access token/password.
+* Branches to build: Specify which branch Jenkins should pull code from (usually "*/main" or "*/master").
+
+Step 4: Perform Automated Build
+* Build Triggers: Scroll down to the "Build Triggers" section. To make builds completely automated upon code push, you would typically select "GitHub hook trigger for GITScm polling" (this requires configuring a webhook in your GitHub repository settings).
+* Build Steps: Scroll down to the "Build Steps" section. This tells Jenkins what to actually *do* with your code.
+* Click "Add build step". 
+  - If Jenkins is installed on Windows, choose "Execute Windows batch command". 
+  - If Jenkins is on Linux/macOS, choose "Execute shell".
+* Enter the commands required to compile or test your project. For example, for a basic Python project:
+  python --version
+  python script.py
+* Click "Save" at the bottom of the page.
+
+Step 5: Run and Verify
+* On the left menu of your newly created job dashboard, click "Build Now".
+* Look at the "Build History" section on the bottom left. You will see a build start (e.g., #1).
+* Click on that build number (#1), and then click "Console Output".
+* Here you can view the live terminal logs. You will see Jenkins automatically connecting to Git, downloading the files into its workspace, and executing the build commands you specified. If it says "Finished: SUCCESS" at the bottom, your CI/CD practical is complete!

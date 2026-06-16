@@ -1,0 +1,73 @@
+GitLab Practical Guide
+
+This guide covers working directly in GitLab, managing merge requests, and utilizing GitLab's workflow and issue-tracking features.
+
+5. Using GitLab Web IDE
+------------------------------------------------------------------------------
+The GitLab Web IDE allows you to edit files directly in your web browser without needing to clone the repository to your local machine.
+
+Step 1: Open the Web IDE
+* Navigate to your project repository in GitLab.
+* Click the "Web IDE" button (usually located near the top right of the file list).
+* A browser-based editor (similar to VS Code) will load, displaying your project's files.
+
+Step 2: Create or Edit Files
+* To edit an existing file, click on it in the left sidebar and type your changes.
+* To create a new file or directory, click the "New File" or "New Folder" icons at the top of the file explorer panel.
+
+Step 3: Commit Changes
+* Click the "Source Control" icon (looks like a branch/graph) on the left sidebar.
+* Review the files you modified.
+* Type a commit message describing your changes in the provided text box.
+* Click "Commit & Push". You will be asked if you want to commit directly to the current branch (e.g., main) or create a new branch. Choose your option and confirm.
+
+
+6. Performing Merge Requests using GitLab
+------------------------------------------------------------------------------
+Merge Requests (MRs) are GitLab's standard method for proposing and reviewing changes to a codebase.
+
+Step 1: Create a Branch
+* In your GitLab project, go to "Repository" -> "Branches" using the left sidebar.
+* Click the "New branch" button. 
+* Give it a descriptive name (e.g., "fix-navigation-bug") and select the source branch (usually main).
+* Click "Create branch".
+
+Step 2: Modify Code
+* Use the Web IDE or clone this new branch to your local machine to make your changes.
+* Commit your changes and push them to the GitLab repository.
+
+Step 3: Create a Merge Request (MR)
+* After pushing, GitLab will often display a banner at the top of your project: "You pushed to [branch-name]... Create merge request". Click that button.
+* Alternatively, go to "Merge requests" -> "New merge request". Select your branch as the Source and main as the Target.
+* Fill in the Title and provide a clear Description of what your code changes accomplish.
+* Click "Create merge request".
+
+Step 4: Merge Changes
+* Team members can now review your code, leave comments, and approve the MR.
+* Once approved (and if any automated tests pass), a green "Merge" button will become available.
+* Click "Merge" to officially integrate your code into the main branch.
+
+
+7. Workflow Management in GitLab
+------------------------------------------------------------------------------
+GitLab provides robust built-in tools for tracking work and managing the lifecycle of a project.
+
+Step 1: Create Issues
+* Issues act as tickets to track bugs, tasks, or new feature requests.
+* Go to "Plan" -> "Issues" in the left sidebar and click "New issue".
+* Provide a descriptive Title and a detailed Description of the task.
+
+Step 2: Assign Tasks
+* While creating the issue (or by opening an existing one), look at the right sidebar.
+* Under "Assignees", click "Edit" and select the team member responsible for this task.
+* You can also assign Labels (e.g., "bug", "frontend"), Milestones (like a specific Sprint), and Due dates to keep things organized.
+
+Step 3: Manage Branches from Issues
+* Best practice is to link branches directly to the issues they solve.
+* Open an Issue and click the "Create merge request" dropdown arrow, then select "Create branch".
+* This automatically creates a branch named after the issue number and title. When the associated Merge Request is eventually merged, the Issue will automatically close.
+
+Step 4: Track Project Workflow (Issue Boards)
+* Go to "Plan" -> "Issue boards" to see a visual Kanban-style board.
+* Boards organize your issues into columns (e.g., "Open", "To Do", "Doing", "Closed").
+* You can drag and drop issues between these lists as you work on them, providing a clear, real-time overview of project progress to the whole team.

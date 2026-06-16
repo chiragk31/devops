@@ -1,0 +1,127 @@
+wsl –install -d Ubuntu-20.04
+
+
+wsl -l -v
+
+
+sudo apt update && sudo apt upgrade -y
+
+sudo apt install ansible -y
+
+ansible --version
+
+---create inventory dir
+
+sudo mkdir -p /etc/ansible
+
+sudo vi /etc/ansible/hosts
+
+----now editor open
+
+Press: i , This enables INSERT mode.
+Type: 
+
+[local]
+localhost ansible_connection=local
+
+
+
+
+Save and Exit:
+Press Esc and Type :wq
+
+
+Test Ansible Connection: ansible local -m ping
+
+
+
+2. Ad-hoc Ansible
+
+Understand Ad-hoc Command Syntax : ansible <target> -m <module> -a "<arguments>
+
+Run whoami Command : ansible local -m shell -a "whoami"
+Shows current Linux username.
+
+
+----create hello text file
+
+
+ansible local -m shell -a "echo 'Hello' > /temp/hello.txt "
+
+
+-----list temp dir
+
+ansible local -m shell -a "ls -l /temp"
+
+
+
+----filter hello file
+ansible local -m shell -a "ls -l /temp | grep hello"
+
+
+
+-----check system uptime
+
+
+
+ansible local -m command -a "uptime"
+
+
+----check os version
+
+
+ansible local -m command -a "cat /etc/os-release"
+
+
+----create file using file module
+
+
+ansible local -m file -a "path=/tmp/manga.txt state=touch"
+
+
+----write content into file
+
+
+ansible local -m shell -a "echo 'this is awsesome' >  /tmp/manga.txt"
+
+
+---append more content
+
+ansible local -m shell -a "echo 'lalluby' >>  /tmp/manga.txt"
+
+
+----read file content
+
+ansible local -m command -a "cat /tmp/manga.txt"
+
+
+---delete file
+
+ansible local -m file -a "path=/tmp/manga.txt state=absent"
+
+----create dir
+ansible local -m file -a "path=/tmp/mydir state=directory mode=0755"
+
+
+
+---verify dir
+
+ls -la /temp | grep mydir
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

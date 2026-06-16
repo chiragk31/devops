@@ -1,0 +1,93 @@
+GitHub Practical Guide
+
+This guide covers intermediate GitHub concepts including forking, collaborating, and managing branches.
+
+2. Create and Fork Repositories in GitHub. Apply Branch, Merge and Rebase Concepts
+----------------------------------------------------------------------------------
+Step 1: Create a GitHub Repository
+* Go to github.com and log in.
+* Click the "+" icon in the top right corner and select "New repository".
+* Give it a name (e.g., "my-project"), choose Public or Private, and click "Create repository".
+* In your terminal, link your local project to this remote:
+  Command: git remote add origin <repository-url>
+  Command: git push -u origin main
+
+Step 2: Fork a Repository
+* Navigate to someone else's repository on GitHub.
+* Click the "Fork" button in the top right corner. This creates a full copy of their repository inside your own GitHub account.
+* You can now clone your forked version to your local machine using:
+  Command: git clone <your-fork-url>
+
+Step 3: Create a Branch
+* Create a new branch for your specific feature or fix to keep it isolated from the main code.
+  Command: git checkout -b feature-login
+* Make changes to your files and commit them:
+  Command: git add .
+  Command: git commit -m "Added login feature"
+
+Step 4: Merge Branch
+* Switch back to your main branch.
+  Command: git checkout main
+* Merge your feature branch into the main branch.
+  Command: git merge feature-login
+* Push the merged changes up to GitHub.
+  Command: git push origin main
+
+Step 5: Perform Rebase
+* While working on your branch, the main branch might get updated by others. To incorporate those updates into your branch in a clean, linear way, use rebase.
+* Fetch the latest changes from the remote: 
+  Command: git fetch
+* Ensure you are on your feature branch: 
+  Command: git checkout feature-login
+* Rebase your branch onto main: 
+  Command: git rebase main
+* (If there are conflicts, resolve them in your text editor, run "git add .", and then run "git rebase --continue").
+
+
+3. Using Git for Collaboration (Multiple users working on the same repository)
+------------------------------------------------------------------------------
+When working with a team, multiple people will push and pull changes to a central repository.
+
+Scenario Workflow:
+* User A commits and pushes a change:
+  Command: git add .
+  Command: git commit -m "Updated the website header"
+  Command: git push origin main
+
+* User B wants to push their own work, but User A has already updated the remote repository. User B MUST pull first before pushing to avoid conflicts.
+  Command: git pull origin main
+  
+* User B makes changes, commits, and pushes:
+  Command: git add .
+  Command: git commit -m "Fixed the footer layout"
+  Command: git push origin main
+
+* Rule of Thumb: Always run "git pull" to get the latest updates from your team before you run "git push".
+
+
+4. Collaborating and Cloning using GitHub
+------------------------------------------------------------------------------
+When you join an existing project, you need to set up the codebase on your local machine.
+
+Step 1: Clone the Repository
+* Go to the GitHub repository page and copy the clone URL.
+* Run the clone command in your terminal:
+  Command: git clone <repository-url>
+* Navigate into the newly created folder:
+  Command: cd <repository-name>
+
+Step 2: Modify Files
+* Always create a new branch before making changes.
+  Command: git checkout -b user-profile-update
+* Open the code in your editor, make modifications, and test your changes.
+
+Step 3: Commit Changes
+* Stage your modified files:
+  Command: git add .
+* Save the snapshot of your work:
+  Command: git commit -m "Updated the user profile picture layout"
+
+Step 4: Push Updates
+* Push your branch to the GitHub repository:
+  Command: git push origin user-profile-update
+* Finally, go to GitHub. You will see a prompt to open a "Pull Request". This allows the repository owner to review your code and safely merge it into the main project.

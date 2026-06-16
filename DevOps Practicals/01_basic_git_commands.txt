@@ -1,0 +1,83 @@
+Basic Git Commands Guide
+
+This guide covers fundamental Git commands in a logical workflow order.
+
+1. Git Configuration
+Before using Git, it is important to configure your user name and email. This information is attached to your commits.
+* Command: git config --global user.name "Your Name"
+* Description: Sets the name that will be attached to your commits globally.
+* Command: git config --global user.email "your.email@example.com"
+* Description: Sets the email address that will be attached to your commits globally.
+
+2. Getting Help
+If you ever forget what a Git command does or need to see its options.
+* Command: git help <command>
+* Description: Opens the manual page for a specific Git command (e.g., git help commit). You can also use git <command> -h for a quick summary.
+
+3. Initializing a Repository
+To start version controlling a project, you first need to initialize a Git repository in your project directory.
+* Command: git init
+* Description: Creates a new, empty Git repository (an invisible .git folder) in your current directory.
+
+4. Creating a File using Vim
+Vim is a text editor you can use directly in your terminal to create and edit files.
+* Open or create a file: type "vim filename.txt" and press Enter.
+* Enter Insert Mode: Press the "i" key. You can now type text into the file.
+* Add content: Type your text.
+* Exit Insert Mode: Press the "Esc" key.
+* Save and Quit: Type ":wq" and press Enter. (To quit without saving, type ":q!").
+
+5. Checking Repository Status
+It is a good habit to check the status of your repository before making changes.
+* Command: git status
+* Description: Displays the state of your working directory and the staging area. It shows which files are modified, which are ready to be committed, and which are untracked.
+
+6. Adding Files (Staging)
+To tell Git to track your changes, you must add files to the "staging area" before committing them.
+* Command: git add .
+* Description: The dot (.) adds all new, modified, and untracked files in the current folder to the staging area. To add a specific file, use "git add filename.txt".
+
+7. Committing Changes
+A commit records the snapshot of your staged files into the repository's history permanently.
+* Command: git commit -m "Your meaningful commit message here"
+* Description: Saves your staged changes as a new commit. The -m flag allows you to attach a short message explaining what you changed.
+
+8. Viewing Commit History (Logs)
+To see the history of the commits you have made.
+* Command: git log
+* Description: Lists the commits in reverse chronological order. It shows the commit ID (hash), author, date, and your commit message.
+
+9. Branching
+Branches allow you to work on different features or experiments without affecting the main codebase.
+* Command: git branch
+* Description: Lists all the local branches in your repository. The branch you are currently on is highlighted with an asterisk (*). To create a new branch, run "git branch <new-branch-name>".
+
+10. Switching Branches (Checkout)
+To move between your different branches.
+* Command: git checkout <branch-name>
+* Description: Switches your working directory to the branch you specify. You can also create a new branch and switch to it immediately using "git checkout -b <new-branch-name>".
+
+11. Merging
+To combine changes from one branch (like a feature you finished) into another branch (like your main branch).
+* Command: git merge <branch-to-merge>
+* Description: Merges the specified branch into the branch you are currently on. You should first checkout the branch you want to merge into, then run this command.
+
+12. Rebasing
+Rebasing is an alternative to merging that creates a cleaner, linear project history.
+* Command: git rebase <base-branch>
+* Description: Takes your current branch's commits and reapplies them sequentially on top of the <base-branch>.
+
+13. Cloning a Repository
+To download an existing repository from the internet (like GitHub) to your computer.
+* Command: git clone <repository-url>
+* Description: Downloads a full copy of the remote repository, including all of its files, branches, and commit history.
+
+14. Pushing Changes
+To upload your local commits to a remote repository so others can see them.
+* Command: git push origin <branch-name>
+* Description: Pushes your local branch to the remote repository named "origin". 
+
+15. Pulling Changes
+To download new changes from a remote repository and integrate them into your local work.
+* Command: git pull origin <branch-name>
+* Description: Fetches the latest changes from the remote repository and automatically merges them into your current local branch.
